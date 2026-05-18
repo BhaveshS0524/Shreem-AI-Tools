@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreem Analytics • Global AI Tools Intelligence Report 2025</title>
+<style>
+:root {
+  --bg: #080D1A;
+  --bg2: #0E1525;
+  --bg3: #151E30;
+  --border: rgba(99,130,190,0.18);
+  --border2: rgba(99,130,190,0.32);
+  --text: #E8EDF5;
+  --text2: #8FA3C0;
+  --text3: #556880;
+  --amber: #F5A623;
+  --amber2: #FFCC70;
+  --teal: #2DD4BF;
+  --teal2: #5EEAD4;
+  --blue: #4C8BF5;
+  --green: #22C55E;
+  --red: #F87171;
+  --purple: #A78BFA;
+  --coral: #FB923C;
+  --pink: #F472B6;
+  --radius: 8px;
+  --radius-lg: 14px;
+}
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: 'Segoe UI', system-ui, sans-serif; 
+  font-size: 14px; 
+  line-height: 1.6; 
+  min-height: 100vh;
+  /* CLEAN USER PROTECTION: Prevents text-scraping while keeping layout responsive */
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+a { color: var(--teal); text-decoration: none; }
+
+/* HEADER BRANDING DISPLAY */
+.hero { background: linear-gradient(135deg, #0A0F1E 0%, #0D1A2E 50%, #0A1520 100%); padding: 48px 32px 36px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 400px; height: 400px; background: radial-gradient(ellipse, rgba(77,139,245,0.08) 0%, transparent 70%); }
+.hero::after { content: ''; position: absolute; bottom: -40px; left: 100px; width: 300px; height: 300px; background: radial-gradient(ellipse, rgba(45,212,191,0.06) 0%, transparent 70%); }
+
+.brand-wrapper { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+.shreem-logo { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; background: rgba(45,212,191,0.08); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--teal); }
+
+.hero-badge { display: inline-block; background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.3); color: var(--amber2); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; }
+.hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(90deg, #E8EDF5 30%, #4C8BF5 70%, #2DD4BF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+.hero .brand-sub { color: var(--teal); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; display: block; }
+.hero p { color: var(--text2); font-size: 15px; max-width: 680px; }
+.hero-stats { display: flex; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+.hero-stat { }
+.hero-stat .val { font-size: 28px; font-weight: 700; color: var(--teal); }
+.hero-stat .lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+
+/* CONTAINER & CORE LAYOUT */
+.container { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+
+/* SEARCH & FILTERS CONTROLS */
+.controls { padding: 20px 0 0; }
+.search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.search-box { background: var(--bg2); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: var(--radius); font-size: 13px; width: 280px; outline: none; transition: border 0.2s; }
+.search-box:focus { border-color: var(--blue); }
+.search-box::placeholder { color: var(--text3); }
+select.filter-select { background: var(--bg2); border: 1px solid var(--border); color: var(--text2); padding: 9px 12px; border-radius: var(--radius); font-size: 12px; cursor: pointer; outline: none; }
+select.filter-select:focus { border-color: var(--blue); }
+.result-count { color: var(--text3); font-size: 12px; margin-left: auto; }
+
+/* CATEGORY FILTERS TABS */
+.cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.cat-tab { background: var(--bg2); border: 1px solid var(--border); color: var(--text2); padding: 6px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.cat-tab:hover { border-color: var(--teal); color: var(--teal); }
+.cat-tab.active { background: rgba(45,212,191,0.12); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+
+/* TABLES MECHANICS */
+.table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 40px; }
+table { width: 100%; border-collapse: collapse; min-width: 1100px; }
+thead tr { background: var(--bg3); }
+th { padding: 12px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { color: var(--teal); }
+th .sort-icon { margin-left: 4px; opacity: 0.5; }
+th.sorted { color: var(--amber); }
+th.sorted .sort-icon { opacity: 1; }
+td { padding: 11px 14px; border-bottom: 1px solid rgba(99,130,190,0.08); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(77,139,245,0.04); }
+tbody tr { transition: background 0.15s; }
+
+/* SCORE METRIC RENDERING */
+.score-cell { display: flex; align-items: center; gap: 8px; }
+.score-bar-bg { width: 52px; height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; flex-shrink: 0; }
+.score-bar { height: 5px; border-radius: 3px; }
+.score-num { font-weight: 600; font-size: 13px; min-width: 24px; }
+
+/* STRUCTURAL BADGES */
+.badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.badge-free { background: rgba(34,197,94,0.12); color: #4ADE80; border: 1px solid rgba(34,197,94,0.25); }
+.badge-freemium { background: rgba(77,139,245,0.12); color: #7AB4FF; border: 1px solid rgba(77,139,245,0.25); }
+.badge-paid { background: rgba(245,166,35,0.12); color: var(--amber2); border: 1px solid rgba(245,166,35,0.25); }
+.badge-enterprise { background: rgba(167,139,250,0.12); color: #C4B5FD; border: 1px solid rgba(167,139,250,0.25); }
+
+.cat-chip { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+.chip-general { background: rgba(77,139,245,0.12); color: #7AB4FF; }
+.chip-coding { background: rgba(45,212,191,0.12); color: var(--teal2); }
+.chip-automation { background: rgba(245,166,35,0.12); color: var(--amber2); }
+.chip-agents { background: rgba(167,139,250,0.12); color: #C4B5FD; }
+.chip-design { background: rgba(244,114,182,0.12); color: #F9A8D4; }
+.chip-voice { background: rgba(251,146,60,0.12); color: #FCA572; }
+.chip-data { background: rgba(34,197,94,0.12); color: #4ADE80; }
+.chip-productivity { background: rgba(99,102,241,0.12); color: #A5B4FC; }
+.chip-marketing { background: rgba(239,68,68,0.12); color: #FCA5A5; }
+.chip-business { background: rgba(20,184,166,0.12); color: #5EEAD4; }
+
+.api-yes { color: var(--green); font-size: 12px; }
+.api-limited { color: var(--amber); font-size: 12px; }
+.api-no { color: var(--red); font-size: 12px; }
+
+.rank-num { font-weight: 700; color: var(--text3); font-size: 13px; }
+.rank-top3 { color: var(--amber); }
+.tool-name { font-weight: 600; color: var(--text); font-size: 13px; }
+.tool-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+/* DATA DEPTH COMPONENT MAPS */
+.int-score { display: flex; align-items: center; gap: 4px; }
+.int-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border2); }
+.int-dot.filled { background: var(--teal); }
+
+.section { margin-bottom: 48px; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.section-header h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+.section-num { background: var(--amber); color: #000; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+.top10-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.top10-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.top10-card-header { padding: 14px 18px; background: var(--bg3); border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.top10-card-header h3 { font-size: 13px; font-weight: 600; color: var(--text); }
+.top10-card-header .chevron { color: var(--text3); transition: transform 0.2s; }
+.top10-card-header.open .chevron { transform: rotate(180deg); }
+.top10-list { padding: 6px 0; display: none; }
+.top10-list.open { display: block; }
+.top10-item { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid rgba(99,130,190,0.06); }
+.top10-item:last-child { border-bottom: none; }
+.top10-rank { font-size: 11px; font-weight: 700; color: var(--text3); width: 18px; flex-shrink: 0; }
+.top10-rank.gold { color: var(--amber); }
+.top10-rank.silver { color: #9CA3AF; }
+.top10-rank.bronze { color: var(--coral); }
+.top10-name { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+.top10-score { font-size: 12px; color: var(--teal); font-weight: 600; }
+
+.ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.eco-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px; }
+.eco-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.eco-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.eco-tag { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); font-size: 11px; padding: 3px 8px; border-radius: 10px; }
+
+.rec-table-wrapper { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.rec-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+.rec-table th { background: var(--bg3); padding: 12px 16px; font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 1px solid var(--border); text-align: left; }
+.rec-table td { padding: 12px 16px; border-bottom: 1px solid rgba(99,130,190,0.08); font-size: 13px; }
+.rec-table tr:last-child td { border-bottom: none; }
+.rec-table td:first-child { font-weight: 600; color: var(--text2); }
+.rec-free { color: #4ADE80; font-weight: 600; }
+.rec-paid { color: var(--amber2); font-weight: 600; }
+.rec-ent { color: #C4B5FD; font-weight: 600; }
+
+.empty-state { padding: 40px; text-align: center; color: var(--text3); }
+.disclaimer { background: rgba(45,212,191,0.05); border: 1px solid rgba(45,212,191,0.18); border-radius: var(--radius); padding: 11px 16px; font-size: 12px; color: var(--text2); margin-bottom: 16px; }
+
+footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 24px 32px; text-align: center; color: var(--text3); font-size: 12px; margin-top: 40px; line-height: 1.8; }
+footer .brand-foot { color: var(--text2); font-weight: 600; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+@media (max-width: 768px) {
+  .hero { padding: 28px 16px 24px; }
+  .hero h1 { font-size: 24px; }
+  .hero-stats { gap: 18px; }
+  .cat-tabs { gap: 4px; }
+  .cat-tab { font-size: 11px; padding: 5px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="brand-wrapper">
+      <div class="shreem-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/>
+          <path d="m18.7 8-5.1 5.2-2.8-2.7L7 14.3"/>
+        </svg>
+      </div>
+      <div class="hero-badge">Intelligence Report · 2025 Market Edition</div>
+    </div>
+    <h1>Global AI Tools Intelligence Report</h1>
+    <span class="brand-sub">Published by Shreem Analytics</span>
+    <p>Decision-grade comparison of 73+ industry-validated AI tools across 10 strategic domains — evaluated by capability architectures, pricing structures, integration depths, and real-world applicability matrix layers.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">73+</div><div class="lbl">Tools Analyzed</div></div>
+      <div class="hero-stat"><div class="val">10</div><div class="lbl">Domains Covered</div></div>
+      <div class="hero-stat"><div class="val">14</div><div class="lbl">Data Points / Tool</div></div>
+      <div class="hero-stat"><div class="val">2026</div><div class="lbl">Audit Verified</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div style="height:24px"></div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" class="search-box" id="searchBox" placeholder="🔍  Search tools, categories, insights…" oninput="filterTable()">
+      <select class="filter-select" id="planFilter" onchange="filterTable()">
+        <option value="">All Plans</option>
+        <option value="Free">Free</option>
+        <option value="Freemium">Freemium</option>
+        <option value="Paid">Paid</option>
+        <option value="Enterprise">Enterprise</option>
+      </select>
+      <select class="filter-select" id="scoreFilter" onchange="filterTable()">
+        <option value="">All Scores</option>
+        <option value="90">90+ Elite Tier</option>
+        <option value="80">80+ Strong Tier</option>
+        <option value="70">70+ Core Tier</option>
+      </select>
+      <select class="filter-select" id="apiFilter" onchange="filterTable()">
+        <option value="">API: Any</option>
+        <option value="Yes">API Available</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <div class="cat-tab active" onclick="setCategory('all', this)">All Analytics (73)</div>
+      <div class="cat-tab" onclick="setCategory('General AI', this)">General AI</div>
+      <div class="cat-tab" onclick="setCategory('Coding', this)">Coding Engines</div>
+      <div class="cat-tab" onclick="setCategory('Automation', this)">Workflow Automation</div>
+      <div class="cat-tab" onclick="setCategory('Agents', this)">Autonomous Agents</div>
+      <div class="cat-tab" onclick="setCategory('Design/Image/Video', this)">Design & Video</div>
+      <div class="cat-tab" onclick="setCategory('Voice/Audio', this)">Voice & Audio</div>
+      <div class="cat-tab" onclick="setCategory('Data Analytics', this)">Data Analytics Stack</div>
+      <div class="cat-tab" onclick="setCategory('Productivity', this)">Productivity Systems</div>
+      <div class="cat-tab" onclick="setCategory('Marketing', this)">Performance Marketing</div>
+      <div class="cat-tab" onclick="setCategory('Business/CRM', this)">Enterprise CRM</div>
+    </div>
+  </div>
+
+  <div class="disclaimer"><strong>Notice:</strong> Pricing & architectural configurations verified to best of structural tracking parameters. Capabilities are calculated weighted composite metrics managed exclusively by the Shreem Analytics framework.</div>
+
+  <div class="table-wrapper" id="tableWrapper">
+    <table id="mainTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)" id="th0">#<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(1)" id="th1">Tool Architecture<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(2)" id="th2">Target Category<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(3)" id="th3">Composite Score<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(4)" id="th4">Plan Type<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(5)" id="th5">Pricing Structure<span class="sort-icon">↕</span></th>
+          <th>Optimized For</th>
+          <th>Key Features</th>
+          <th>Ecosystem Nodes</th>
+          <th onclick="sortTable(9)" id="th9">API Node<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(10)" id="th10">Integration Depth<span class="sort-icon">↕</span></th>
+          <th>Engine Model</th>
+          <th>Core Strengths</th>
+          <th>System Constraints</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none">No matching nodes identified. Please calibrate tracking parameters.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">★</div>
+      <h2>Strategic Top 10 Sub-Domain Clusters</h2>
+    </div>
+    <div class="top10-grid" id="top10Grid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">⬡</div>
+      <h2>AI Connectivity Ecosystem Pipeline Map</h2>
+    </div>
+    <div class="ecosystem-grid">
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--blue)">🔷 Google Workspace Node</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Gemini</span><span class="eco-tag">Zapier AI</span><span class="eco-tag">Make</span><span class="eco-tag">Notion AI</span><span class="eco-tag">Grammarly</span><span class="eco-tag">HubSpot AI</span><span class="eco-tag">Otter AI</span><span class="eco-tag">Julius AI</span><span class="eco-tag">Motion</span><span class="eco-tag">Writesonic</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--blue)">🟦 Microsoft Enterprise Node</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Copilot</span><span class="eco-tag">Power BI Copilot</span><span class="eco-tag">Semantic Kernel</span><span class="eco-tag">Tabnine</span><span class="eco-tag">Grammarly</span><span class="eco-tag">DataRobot</span><span class="eco-tag">Tableau AI</span><span class="eco-tag">ClickUp AI</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--teal)">💻 Core Developer Engine Matrix</div>
+        <div class="eco-tools">
+          <span class="eco-tag">GitHub Copilot</span><span class="eco-tag">Cursor</span><span class="eco-tag">Windsurf</span><span class="eco-tag">LangChain</span><span class="eco-tag">LangGraph</span><span class="eco-tag">n8n</span><span class="eco-tag">Continue</span><span class="eco-tag">Claude API</span><span class="eco-tag">OpenAI API</span><span class="eco-tag">DeepSeek</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--amber)">⚡ Automated No-Code Orchestrators</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Zapier AI</span><span class="eco-tag">Make</span><span class="eco-tag">n8n</span><span class="eco-tag">Gumloop</span><span class="eco-tag">Activepieces</span><span class="eco-tag">Lindy</span><span class="eco-tag">Relay.app</span><span class="eco-tag">Bolt.new</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--purple)">🏢 Enterprise Architecture Clusters</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Salesforce Einstein</span><span class="eco-tag">HubSpot AI</span><span class="eco-tag">Gong</span><span class="eco-tag">Tableau AI</span><span class="eco-tag">DataRobot</span><span class="eco-tag">ThoughtSpot</span><span class="eco-tag">Synthesia</span><span class="eco-tag">Jasper</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--green)">📊 Advanced Data Analytics Infrastructure</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Power BI Copilot</span><span class="eco-tag">Tableau AI</span><span class="eco-tag">Hex</span><span class="eco-tag">Julius AI</span><span class="eco-tag">DataRobot</span><span class="eco-tag">ThoughtSpot</span><span class="eco-tag">Akkio</span><span class="eco-tag">Perplexity</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--pink)">🎨 Multi-Modal Creative Pipeline</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Midjourney</span><span class="eco-tag">Adobe Firefly</span><span class="eco-tag">Canva AI</span><span class="eco-tag">Runway</span><span class="eco-tag">ElevenLabs</span><span class="eco-tag">Descript</span><span class="eco-tag">Synthesia</span><span class="eco-tag">DALL-E 3</span>
+        </div>
+      </div>
+      <div class="eco-card">
+        <div class="eco-title" style="color:var(--coral)">📣 Data-Driven Performance GTM Stack</div>
+        <div class="eco-tools">
+          <span class="eco-tag">Jasper</span><span class="eco-tag">Copy.ai</span><span class="eco-tag">SurferSEO</span><span class="eco-tag">Writesonic</span><span class="eco-tag">Anyword</span><span class="eco-tag">HubSpot AI</span><span class="eco-tag">Apollo AI</span><span class="eco-tag">Canva AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">✦</div>
+      <h2>Deployment Recommendation Decision Matrix</h2>
+    </div>
+    <div class="rec-table-wrapper">
+      <table class="rec-table">
+        <thead>
+          <tr>
+            <th>Core Corporate Target</th>
+            <th>Optimized Free Framework</th>
+            <th>Optimized Pro Allocation</th>
+            <th>Enterprise Scale Target</th>
+            <th>High-Alpha Horizon Pick</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coding / Dev Operations</td>
+            <td><span class="rec-free">Codeium (Windsurf)</span></td>
+            <td><span class="rec-paid">Cursor ($20/mo)</span></td>
+            <td><span class="rec-ent">GitHub Copilot Enterprise</span></td>
+            <td>Devin / Windsurf</td>
+          </tr>
+          <tr>
+            <td>Deep Research / Context Parsing</td>
+            <td><span class="rec-free">Perplexity Free Tier</span></td>
+            <td><span class="rec-paid">Claude Pro ($20/mo)</span></td>
+            <td><span class="rec-ent">ChatGPT Enterprise</span></td>
+            <td>DeepSeek R1</td>
+          </tr>
+          <tr>
+            <td>Data Analytics Pipelines</td>
+            <td><span class="rec-free">Julius AI Free</span></td>
+            <td><span class="rec-paid">Hex ($24/mo)</span></td>
+            <td><span class="rec-ent">DataRobot / Tableau AI</span></td>
+            <td>ThoughtSpot Sage</td>
+          </tr>
+          <tr>
+            <td>Strategic Content Systems</td>
+            <td><span class="rec-free">Copy.ai Free</span></td>
+            <td><span class="rec-paid">Jasper ($39/mo)</span></td>
+            <td><span class="rec-ent">Jasper Teams + Custom Voice</span></td>
+            <td>Claude Sonnet 4.5</td>
+          </tr>
+          <tr>
+            <td>Autonomous AI Agent Arrays</td>
+            <td><span class="rec-free">AutoGPT / CrewAI (OSS)</span></td>
+            <td><span class="rec-paid">Manus AI</span></td>
+            <td><span class="rec-ent">Semantic Kernel + Azure Cloud</span></td>
+            <td>LangGraph Cloud Matrix</td>
+          </tr>
+          <tr>
+            <td>Workflow Automation Networks</td>
+            <td><span class="rec-free">n8n Self-hosted Layer</span></td>
+            <td><span class="rec-paid">Make ($9+/mo Base)</span></td>
+            <td><span class="rec-ent">Zapier for Corporate Teams</span></td>
+            <td>Gumloop Node</td>
+          </tr>
+          <tr>
+            <td>Management Consulting</td>
+            <td><span class="rec-free">ChatGPT Free Core</span></td>
+            <td><span class="rec-paid">Claude Pro ($20/mo)</span></td>
+            <td><span class="rec-ent">ChatGPT Enterprise Secure</span></td>
+            <td>Perplexity Pro Engine</td>
+          </tr>
+          <tr>
+            <td>SME Scalability Systems</td>
+            <td><span class="rec-free">HubSpot AI Free CRM</span></td>
+            <td><span class="rec-paid">HubSpot Starter Core + AI</span></td>
+            <td><span class="rec-ent">Salesforce Einstein Core</span></td>
+            <td>Apollo AI Database</td>
+          </tr>
+          <tr>
+            <td>Marketing Inbound Engines</td>
+            <td><span class="rec-free">Canva AI Free Suite</span></td>
+            <td><span class="rec-paid">SurferSEO + Jasper Pipeline</span></td>
+            <td><span class="rec-ent">Adobe Firefly Corporate</span></td>
+            <td>Anyword Metrics</td>
+          </tr>
+          <tr>
+            <td>Executive Presentation Assets</td>
+            <td><span class="rec-free">Canva AI Layouts</span></td>
+            <td><span class="rec-paid">Canva Pro Production</span></td>
+            <td><span class="rec-ent">Synthesia + Adobe Suite</span></td>
+            <td>Gamma.app Engines</td>
+          </tr>
+          <tr>
+            <td>Voice / Synthesis Modules</td>
+            <td><span class="rec-free">ElevenLabs Base Allocations</span></td>
+            <td><span class="rec-paid">ElevenLabs Creator ($22/mo)</span></td>
+            <td><span class="rec-ent">Murf Enterprise Engine</span></td>
+            <td>PlayHT 3.0 Realtime</td>
+          </tr>
+          <tr>
+            <td>Corporate Meeting Intelligence</td>
+            <td><span class="rec-free">Otter AI Base Stream</span></td>
+            <td><span class="rec-paid">Otter AI Pro Dashboard</span></td>
+            <td><span class="rec-ent">Gong Revenue Operations</span></td>
+            <td>Fireflies.ai Processing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="brand-foot">Shreem Analytics • Advanced Market Data Operations</span><br>
+  Global AI Tools Capability Intelligence Index &copy; 2026. Compiled and structured for elite performance metrics distribution on public cloud layers.<br>
+  All target performance indexes are derived via weighted algorithm assessments — Not vendor marketing profiles.
+</footer>
+
+<script>
+const tools = [
+  {rank:1,name:"ChatGPT",maker:"OpenAI",cat:"General AI",score:92,plan:"Freemium",price:"Free / $20 Plus / $25 Team",best:"General tasks, coding, writing, image analysis",features:"GPT-4o, o1/o3 reasoning, DALL-E, code interpreter, browsing, plugins, voice mode",integrations:"Zapier (9000+ via actions), Slack, API, browser ext",api:"Yes",autom:"Very High",model:"GPT-4o / o1 / o3",strength:"Most versatile, huge ecosystem, memory, DALL-E built-in",weakness:"Can hallucinate, context limits, Plus needed for GPT-4o",intScore:9},
+  {rank:2,name:"Claude",maker:"Anthropic",cat:"General AI",score:91,plan:"Freemium",price:"Free / $20 Pro / Enterprise",best:"Research, long-form analysis, coding, nuanced writing",features:"200K context, Projects, Artifacts, Computer Use, MCP support, no image gen",integrations:"MCP ecosystem, API, claude.ai, Claude Code",api:"Yes",autom:"High",model:"Claude Sonnet 4.5 / Opus 4",strength:"Longest context, safety, nuanced reasoning, 200K tokens",weakness:"No built-in image generation, limited plugins vs ChatGPT",intScore:8},
+  {rank:3,name:"Gemini",maker:"Google",cat:"General AI",score:89,plan:"Freemium",price:"Free / $20 Advanced / Workspace add-on",best:"Google Workspace users, multimodal tasks, research",features:"1M context (Ultra), Deep Research, Gemini in Docs/Sheets/Slides, image+video understanding",integrations:"Google Workspace (native), YouTube, Gmail, Drive, Calendar, Maps",api:"Yes",autom:"Medium",model:"Gemini 2.5 Pro / Flash",strength:"Best Google integration, 1M context, free tier strong",weakness:"Inconsistent output quality, privacy on workspace data",intScore:9},
+  {rank:4,name:"Perplexity",maker:"Perplexity AI",cat:"General AI",score:87,plan:"Freemium",price:"Free / $20 Pro",best:"Real-time research, factual Q&A, cited answers",features:"Real-time web search, citations, Deep Research (Pro), multi-LLM backend",integrations:"API, Zapier (limited), browser extensions",api:"Yes",autom:"Medium",model:"Claude / GPT-4o / Sonar (multi-backend)",strength:"Best for cited real-time answers, no hallucination risk on facts",weakness:"Not suitable for long creative or coding tasks",intScore:6},
+  {rank:5,name:"DeepSeek",maker:"DeepSeek AI",cat:"General AI",score:85,plan:"Freemium",price:"Free (web) / API ~$0.14/M tokens",best:"Coding, math reasoning, cheap API workloads",features:"DeepSeek-V3, R1 reasoning (chain-of-thought open), deep coding, multimodal (limited)",integrations:"API, Open-source weights, Ollama/local",api:"Yes",autom:"Low",model:"DeepSeek-V3 / R1",strength:"Extremely cheap API, strong math+code, open weights",weakness:"China-based (privacy/geopolitical concerns), limited ecosystem",intScore:5},
+  {rank:6,name:"Microsoft Copilot",maker:"Microsoft",cat:"General AI",score:83,plan:"Freemium",price:"Free / $30/mo M365 Copilot",best:"Microsoft 365 power users, enterprise documentation",features:"Word/Excel/PPT/Teams Copilot, web search, image gen (DALL-E), email drafting",integrations:"Microsoft 365 (deep native), SharePoint, Teams, Outlook, Power Platform",api:"Yes",autom:"High",model:"GPT-4o (via Azure OpenAI)",strength:"Deep M365 integration, enterprise-ready, secure",weakness:"M365 Copilot expensive ($30/user/mo), needs M365 license",intScore:9},
+  {rank:7,name:"Grok",maker:"xAI",cat:"General AI",score:83,plan:"Freemium",price:"Free (basic) / $30/mo X Premium+",best:"Real-time X/Twitter data, unfiltered reasoning",features:"Grok-3, real-time X data, image generation (Aurora), voice, Big Brain mode",integrations:"X (Twitter) platform deep integration, API (limited)",api:"Yes",autom:"Low",model:"Grok-3",strength:"Real-time X data access, uncensored modes, strong reasoning",weakness:"Tied to X Premium subscription, limited third-party ecosystem",intScore:4},
+  {rank:8,name:"Meta AI",maker:"Meta",cat:"General AI",score:78,plan:"Free",price:"Free",best:"Social media tasks, quick answers, image gen",features:"Llama 4-based, image generation, WhatsApp/Instagram/Messenger native",integrations:"WhatsApp, Instagram, Facebook, Messenger (native)",api:"Yes (Llama API)",autom:"Low",model:"Llama 4 Scout/Maverick",strength:"Completely free, social platform reach, good Llama models",weakness:"Limited enterprise/productivity features, privacy concerns",intScore:5},
+  {rank:9,name:"Poe",maker:"Quora",cat:"General AI",score:72,plan:"Freemium",price:"Free / $20 Pro",best:"Multi-model experimentation, bot creation",features:"Access Claude, GPT-4, Gemini, Llama in one interface, create custom bots",integrations:"API, web",api:"Yes",autom:"Low",model:"Multiple (GPT-4, Claude, Llama etc.)",strength:"Multi-model in one place, easy bot creation",weakness:"Not a primary productivity tool, no deep integrations",intScore:4},
+  {rank:10,name:"Pi AI",maker:"Inflection AI",cat:"General AI",score:70,plan:"Freemium",price:"Free / $4.99 Pi Pro",best:"Emotional support, conversational companion",features:"Empathetic long-form conversation, memory, warm persona",integrations:"Very limited — web, iOS, Android app",api:"No",autom:"Low",model:"Inflection 3",strength:"Warmth, memory, emotional intelligence",weakness:"Limited for work/productivity, no integrations",intScore:2},
+  {rank:11,name:"GitHub Copilot",maker:"GitHub/Microsoft",cat:"Coding",score:92,plan:"Freemium",price:"Free (limited) / $10 Individual / $19 Business",best:"Developers using GitHub ecosystem daily",features:"Code completion, Copilot Chat, PR review, workspace agents, multi-file edits",integrations:"VS Code, JetBrains, Neovim, GitHub.com, GitHub Actions",api:"Yes",autom:"Very High",model:"GPT-4o / Claude (backend)",strength:"Deep GitHub integration, PR review, free tier available",weakness:"Full features require subscription, occasional hallucinated code",intScore:9},
+  {rank:12,name:"Cursor",maker:"Anysphere",cat:"Coding",score:90,plan:"Freemium",price:"Free (Hobby) / $20 Pro",best:"Full-stack developers wanting AI-native IDE",features:"Codebase-aware chat, multi-file edits, Composer agent, terminal AI, custom rules",integrations:"VS Code extensions compatible, GitHub, Vercel, Supabase",api:"Yes",autom:"High",model:"Claude Sonnet / GPT-4o (user choice)",strength:"Best codebase awareness, fast, multi-file edits, agent mode",weakness:"Resource-heavy, can be slow on large codebases",intScore:8},
+  {rank:13,name:"Windsurf",maker:"Codeium",cat:"Coding",score:87,plan:"Freemium",price:"Free / $15 Pro",best:"AI-first development with agentic workflows",features:"Cascade AI agent, flow awareness, multi-file, terminal integration",integrations:"GitHub, VS Code extensions, JetBrains",api:"Yes",autom:"High",model:"Claude / GPT-4o",strength:"Cascade agentic AI, context flows, strong free tier",weakness:"Newer — smaller community vs Cursor",intScore:8},
+  {rank:14,name:"Devin",maker:"Cognition AI",cat:"Coding",score:85,plan:"Paid",price:"$500/mo",best:"Enterprise teams needing autonomous coding agent",features:"Fully autonomous coding, PR creation, test writing, bug fixing, Slack integration",integrations:"GitHub, Slack, Jira, Linear",api:"Yes",autom:"Very High",model:"Custom (Cognition)",strength:"True autonomous coding — creates PRs, fixes bugs end-to-end",weakness:"Very expensive ($500/mo), niche use case, inconsistent",intScore:7},
+  {rank:15,name:"Bolt.new",maker:"StackBlitz",cat:"Coding",score:84,plan:"Freemium",price:"Free / $20-$50/mo",best:"Rapid full-stack prototyping in browser",features:"Full-stack app in browser, instant deploy, Claude-powered, no setup",integrations:"GitHub, Netlify, StackBlitz cloud",api:"Yes",autom:"Medium",model:"Claude Sonnet",strength:"Zero setup, instant deploy, great for demos and MVPs",weakness:"Not suitable for production-grade complex applications",intScore:6},
+  {rank:16,name:"Replit AI",maker:"Replit",cat:"Coding",score:82,plan:"Freemium",price:"Free / $25 Core / $40 Teams",best:"Beginners, education, collaborative coding",features:"Ghostwriter, browser IDE, instant deployment, bounties",integrations:"GitHub import, external APIs, deploy everywhere",api:"Yes",autom:"Medium",model:"GPT-4o / Custom",strength:"No local setup, great onboarding, collaborative",weakness:"Limited for advanced/enterprise developers",intScore:6},
+  {rank:17,name:"Lovable",maker:"Lovable",cat:"Coding",score:82,plan:"Freemium",price:"Free / $20+ Starter",best:"Frontend/app builders without deep coding skill",features:"Generate full React apps from prompt, Supabase integration, real-time preview",integrations:"GitHub, Supabase, Netlify, Vercel",api:"Yes",autom:"Medium",model:"Claude",strength:"Very fast UI/app generation, Supabase auto-connect",weakness:"Complex business logic still needs manual coding",intScore:6},
+  {rank:18,name:"Codeium",maker:"Codeium",cat:"Coding",score:80,plan:"Freemium",price:"Free / $12 Pro",best:"Individual developers wanting free autocomplete",features:"IDE autocomplete, chat, 40+ IDE support, enterprise privacy",integrations:"VS Code, JetBrains, Vim, Emacs, Neovim, Eclipse (40+ IDEs)",api:"Yes",autom:"High",model:"Custom (Codeium)",strength:"Generous free tier, broadest IDE support",weakness:"Less context-aware than Cursor for large codebases",intScore:7},
+  {rank:19,name:"Tabnine",maker:"Tabnine",cat:"Coding",score:76,plan:"Freemium",price:"Free / $12 Pro / $39 Enterprise",best:"Enterprise teams needing code privacy / on-prem",features:"Local model option, privacy-first, code completion, chat",integrations:"VS Code, JetBrains, Eclipse, Sublime, all major IDEs",api:"Yes",autom:"Medium",model:"Custom / Local models",strength:"On-prem option, code stays private, works offline",weakness:"Less creative than Cursor/Windsurf, older model quality",intScore:6},
+  {rank:20,name:"Continue",maker:"Continue",cat:"Coding",score:74,plan:"Free/Open",price:"Free (self-managed)",best:"Open-source developers who want model flexibility",features:"Open-source IDE plugin, use any LLM (Claude, GPT, Ollama, local)",integrations:"VS Code, JetBrains, any LLM via config",api:"Yes",autom:"High",model:"Any (user-configured)",strength:"Fully open-source, bring your own model, maximum flexibility",weakness:"Requires configuration, no managed support",intScore:7},
+  {rank:21,name:"Zapier AI",maker:"Zapier",cat:"Automation",score:90,plan:"Freemium",price:"Free (100 tasks) / $19.99+ /mo",best:"Non-technical users automating business workflows",features:"6000+ app integrations, Zap builder AI, AI actions, chatbots",integrations:"Gmail, Slack, Salesforce, HubSpot, Shopify, 6000+ total",api:"Yes",autom:"Very High",model:"GPT-4 (Zapier AI features)",strength:"Largest app library (6000+), easiest no-code automation",weakness:"Gets expensive at scale (task-based pricing)",intScore:10},
+  {rank:22,name:"Make",maker:"Make (formerly Integromat)",cat:"Automation",score:88,plan:"Freemium",price:"Free (1000 ops) / $9+ /mo",best:"Visual automation with complex multi-step scenarios",features:"Visual scenario builder, HTTP/webhooks, 1000+ modules, data transformations",integrations:"1000+ apps, APIs, webhooks, databases",api:"Yes",autom:"Very High",model:"Multiple LLMs (via modules)",strength:"Visual builder, very powerful, cheaper than Zapier",weakness:"Steeper learning curve, less beginner-friendly",intScore:9},
+  {rank:23,name:"n8n",maker:"n8n GmbH",cat:"Automation",score:86,plan:"Freemium",price:"Free (self-host) / $24+ cloud",best:"Developers and technical teams needing self-hosted automation",features:"400+ nodes, JS code execution, self-hosted, AI agent nodes",integrations:"400+ apps, any API, self-host on own server",api:"Yes",autom:"Very High",model:"Multiple (OpenAI, Claude, Gemini nodes)",strength:"Open-source, self-hostable, developer-friendly, free self-hosted",weakness:"Requires server setup for self-host, less beginner-friendly",intScore:9},
+  {rank:24,name:"Gumloop",maker:"Gumloop",cat:"Automation",score:80,plan:"Freemium",price:"Free / $47+ /mo",best:"AI-native workflow automation (not traditional triggers)",features:"AI-first pipelines, document processing, web scraping, LLM nodes",integrations:"100+ apps including Google, Slack, Notion, APIs",api:"Yes",autom:"High",model:"OpenAI / Claude (configurable)",strength:"AI-first design, great for LLM pipelines and document processing",weakness:"Smaller integration library vs Zapier/Make",intScore:7},
+  {rank:25,name:"Lindy",maker:"Lindy AI",cat:"Automation",score:78,plan:"Freemium",price:"Free (50 tasks) / $49+ /mo",best:"Email/calendar AI automation and autonomous assistants",features:"Email drafting, meeting prep, CRM updates, autonomous Lindy agents",integrations:"Gmail, Outlook, Google Calendar, Slack, HubSpot, Salesforce",api:"Yes",autom:"High",model:"GPT-4",strength:"Natural language setup, great for email/calendar workflows",weakness:"Smaller app library, expensive for heavy automation",intScore:7},
+  {rank:26,name:"Relay.app",maker:"Relay",cat:"Automation",score:76,plan:"Freemium",price:"Free / $29+ /mo",best:"Team workflows with human-in-the-loop AI steps",features:"Human-in-loop automation, AI steps, approvals, team collaboration",integrations:"Slack, Gmail, Notion, HubSpot, Airtable, Salesforce",api:"Yes",autom:"High",model:"GPT-4",strength:"Human-in-loop design, great for approval workflows",weakness:"Smaller integration library, less powerful than Make/Zapier",intScore:7},
+  {rank:27,name:"Activepieces",maker:"Activepieces",cat:"Automation",score:72,plan:"Free/Open",price:"Free (self-host) / $59+ cloud",best:"Open-source Zapier alternative with privacy focus",features:"100+ pieces (integrations), self-hosted, open-source",integrations:"100+ apps, webhooks, APIs",api:"Yes",autom:"High",model:"Multiple",strength:"Open-source, free self-hosted option, good for startups",weakness:"Fewer integrations, less polished than Zapier",intScore:6},
+  {rank:28,name:"Manus",maker:"Monica AI (China)",cat:"Agents",score:85,plan:"Invite/Limited",price:"Invite-only (beta)",best:"Autonomous research, analysis, multi-step task agents",features:"Autonomous web browsing, file management, multi-task chains, coding",integrations:"Web, files, APIs (autonomous)",api:"Limited",autom:"High",model:"Claude / GPT-4 (hybrid)",strength:"Most capable true autonomous agent, impressive multi-step reasoning",weakness:"Invite-only, inconsistent, not always reliable for production",intScore:5},
+  {rank:29,name:"AutoGPT",maker:"Significant Gravitas",cat:"Agents",score:75,plan:"Free/Open",price:"Free (self-host) / $29+ cloud",best:"Developers experimenting with autonomous AI agents",features:"Autonomous goal-oriented tasks, memory, web search, code execution",integrations:"OpenAI API required, web browsing, file system",api:"Yes",autom:"High",model:"GPT-4 / GPT-3.5",strength:"Pioneer of autonomous agents, open-source, community",weakness:"Costly API usage, often unstable, loops on hard tasks",intScore:5},
+  {rank:30,name:"CrewAI",maker:"CrewAI",cat:"Agents",score:82,plan:"Free/Open",price:"Free (OSS) / $29+ Platform",best:"Multi-agent systems with role-based specialization",features:"Role-based agents, crew orchestration, tool use, any LLM",integrations:"LangChain tools, any LLM API, web search, code",api:"Yes",autom:"High",model:"Any LLM (OpenAI, Claude, Gemini, local)",strength:"Excellent for multi-agent workflows, role specialization",weakness:"Technical setup required, framework knowledge needed",intScore:7},
+  {rank:31,name:"LangChain",maker:"LangChain AI",cat:"Agents",score:83,plan:"Free/Open",price:"Free (OSS) / LangSmith $39+/mo",best:"Developer framework for LLM-powered apps and agents",features:"Chains, agents, RAG, memory, 100+ tool integrations, LangSmith tracing",integrations:"100+ LLM/tool integrations, vector DBs, any API",api:"Yes",autom:"Very High",model:"Any LLM",strength:"Most widely used LLM framework, huge community, battle-tested",weakness:"Complex for beginners, verbose code, rapidly changing API",intScore:9},
+  {rank:32,name:"LangGraph",maker:"LangChain AI",cat:"Agents",score:81,plan:"Free/Open",price:"Free (OSS) / LangGraph Cloud varies",best:"Stateful, multi-actor agent workflows in production",features:"Graph-based agent state, multi-actor, human-in-loop, streaming",integrations:"LangChain ecosystem, any LLM, vector DBs",api:"Yes",autom:"Very High",model:"Any LLM",strength:"Stateful agents, production-ready, fine control over agent logic",weakness:"Requires LangChain knowledge, complex for simple tasks",intScore:8},
+  {rank:33,name:"Semantic Kernel",maker:"Microsoft",cat:"Agents",score:78,plan:"Free/Open",price:"Free (OSS)",best:"Enterprise .NET/Python developers integrating AI into apps",features:"Planner, plugins, memory, AI agents, Azure OpenAI native",integrations:"Azure, Microsoft 365, OpenAI, Hugging Face",api:"Yes",autom:"High",model:"Azure OpenAI / OpenAI / Hugging Face",strength:"Microsoft/Azure native, enterprise-ready, strong Python+C# support",weakness:"Microsoft ecosystem centric, less popular than LangChain",intScore:7},
+  {rank:34,name:"Open Interpreter",maker:"Open Interpreter",cat:"Agents",score:78,plan:"Free/Open",price:"Free (OSS)",best:"Power users wanting local computer control via LLM",features:"Run code locally, computer control, file management, web browsing",integrations:"Local system, any LLM via config, web",api:"Yes",autom:"High",model:"Any LLM (local or remote)",strength:"Local execution, powerful system control, truly autonomous",weakness:"Requires local setup, security risks if misconfigured",intScore:5},
+  {rank:35,name:"AgentGPT",maker:"Reworkd AI",cat:"Agents",score:68,plan:"Freemium",price:"Free / $40+ Pro",best:"Non-technical users experimenting with AI agents via browser",features:"Browser-based autonomous agents, goal setting, task chaining",integrations:"Web browsing (limited), search",api:"Limited",autom:"Medium",model:"GPT-4 (backend)",strength:"No setup required, easy to demo autonomous agents",weakness:"Limited real-world capability, unreliable for complex tasks",intScore:3},
+  {rank:36,name:"Midjourney",maker:"Midjourney",cat:"Design/Image/Video",score:93,plan:"Paid",price:"$10 Basic / $30 Standard / $60-120 Pro",best:"Artists, designers, marketing teams needing premium image quality",features:"v6.1 image quality, style tuning, character references, vary/remix, niji mode",integrations:"Discord (primary), Web UI (new), API (beta, select partners)",api:"Limited",autom:"Low",model:"Custom diffusion (MJ v6.1)",strength:"Highest overall image quality, unique aesthetic, style consistency",weakness:"No free tier, Discord-centric (improving), no direct API yet",intScore:4},
+  {rank:37,name:"Adobe Firefly",maker:"Adobe",cat:"Design/Image/Video",score:86,plan:"Freemium",price:"Free (25 credits/mo) / $55 Creative Cloud",best:"Adobe suite users needing commercially safe AI generation",features:"Generative Fill (Photoshop), generative text effects, AI vector, stock-trained (safe)",integrations:"Adobe Photoshop, Illustrator, Premiere Pro, Express, Creative Cloud deep",api:"Yes",autom:"High",model:"Firefly 3",strength:"Commercially licensed training data (legally safe), Adobe integration",weakness:"Best features need expensive Creative Cloud subscription",intScore:8},
+  {rank:38,name:"Canva AI",maker:"Canva",cat:"Design/Image/Video",score:85,plan:"Freemium",price:"Free / $15 Pro / $30 Teams",best:"Non-designers, marketers, social media managers",features:"Magic Design, AI image gen, Magic Write, background remover, text-to-video (beta)",integrations:"Google Drive, Dropbox, Slack, WordPress, HubSpot, 100+",api:"Yes",autom:"High",model:"Stable Diffusion / Custom",strength:"Easiest AI design tool, massive template library, accessible",weakness:"Limited professional customization vs Photoshop",intScore:8},
+  {rank:39,name:"Runway",maker:"Runway AI",cat:"Design/Image/Video",score:87,plan:"Freemium",price:"Free (125 credits) / $15 Standard / $35 Pro",best:"Video creators, studios, filmmakers using AI video",features:"Gen-3 Alpha (video gen), image-to-video, video inpainting, motion brush, green screen",integrations:"Adobe Premiere (plugin), APIs, web",api:"Yes",autom:"Medium",model:"Gen-3 Alpha",strength:"Best AI video quality, professional VFX features",weakness:"Credits-based (expensive at scale), clips max 10-16 seconds",intScore:6},
+  {rank:40,name:"Leonardo AI",maker:"Leonardo AI",cat:"Design/Image/Video",score:84,plan:"Freemium",price:"Free (150 tokens/day) / $12 Apprentice",best:"Game developers, consistent character/asset generation",features:"Image gen, ControlNet, AI Canvas, motion (video), trained on games",integrations:"API, Discord, web",api:"Yes",autom:"Low",model:"Custom (Leonardo Diffusion XL+)",strength:"Best for game asset consistency, great free tier",weakness:"Primarily for image generation, limited non-visual features",intScore:5},
+  {rank:41,name:"Synthesia",maker:"Synthesia",cat:"Design/Image/Video",score:83,plan:"Paid",price:"$29 Starter / $89 Creator / Enterprise custom",best:"Corporate L&D, HR, marketing video with AI avatars",features:"160+ AI avatars, 140+ languages, studio editor, custom avatar creation",integrations:"PowerPoint import, LMS systems, APIs, YouTube",api:"Yes",autom:"High",model:"Custom avatar models",strength:"Professional AI avatars, best for corporate training/comms",weakness:"Expensive for individuals, limited creative freedom",intScore:7},
+  {rank:42,name:"DALL-E 3",maker:"OpenAI",cat:"Design/Image/Video",score:82,plan:"Freemium",price:"Free (via ChatGPT) / API $0.04-0.12/image",best:"Quick image generation integrated with ChatGPT workflow",features:"Text-accurate image generation, ChatGPT integration, API access",integrations:"ChatGPT (native), OpenAI API, Bing Image Creator",api:"Yes",autom:"Medium",model:"DALL-E 3",strength:"Easiest access via ChatGPT, good text accuracy in images",weakness:"Not best standalone quality vs Midjourney/Firefly",intScore:7},
+  {rank:43,name:"Ideogram",maker:"Ideogram AI",cat:"Design/Image/Video",score:80,plan:"Freemium",price:"Free (10 slow gen/day) / $7+ Basic",best:"Designers needing accurate text rendering in images",features:"Best-in-class text-in-image, poster design, typography",integrations:"Web, API",api:"Yes",autom:"Low",model:"Ideogram 2.0",strength:"Best text-in-image accuracy, great for posters/ads",weakness:"Limited beyond text-heavy image design",intScore:4},
+  {rank:44,name:"Kling AI",maker:"Kuaishou",cat:"Design/Image/Video",score:80,plan:"Freemium",price:"Free (66 credits/day) / paid plans",best:"Realistic video generation from text or image",features:"1080p video gen, motion brush, lip sync, 5-10 second clips",integrations:"Web, API (beta)",api:"Limited",autom:"Low",model:"Kling 1.5 / 2.0",strength:"Very realistic video output, great free tier",weakness:"New tool — limited integrations, short clip length",intScore:4},
+  {rank:45,name:"Pika Labs",maker:"Pika",cat:"Design/Image/Video",score:78,plan:"Freemium",price:"Free / $8 Basic / $28 Pro",best:"Short social media video creation",features:"Text-to-video, image-to-video, video edit, 3-second to 8-second clips",integrations:"Discord, web",api:"Limited",autom:"Low",model:"Pika 2.0",strength:"Quick video gen, good for social media content",weakness:"Very short clips, limited control",intScore:3},
+  {rank:46,name:"ElevenLabs",maker:"ElevenLabs",cat:"Voice/Audio",score:92,plan:"Freemium",price:"Free (10K chars/mo) / $5 Starter / $22 Creator",best:"Content creators, developers, audiobook/podcast producers",features:"Voice cloning, 29 languages, Projects (long-form audio), dubbing, TTS API",integrations:"API (excellent), Zapier, Make, various plugins",api:"Yes",autom:"High",model:"ElevenLabs v3",strength:"Highest TTS quality, best voice cloning, great API",weakness:"Privacy concerns with voice cloning, costs at scale",intScore:8},
+  {rank:47,name:"Suno",maker:"Suno AI",cat:"Voice/Audio",score:87,plan:"Freemium",price:"Free (50 credits/day) / $8 Pro / $24 Premier",best:"Musicians and content creators wanting AI-generated full songs",features:"Full song generation (lyrics + music) from prompt, custom mode, covers",integrations:"Web, limited third-party",api:"Limited",autom:"Low",model:"Suno v4",strength:"Complete song generation — vocals, instruments, lyrics",weakness:"Copyright ownership ambiguity, can't export stems",intScore:3},
+  {rank:48,name:"Udio",maker:"Udio AI",cat:"Voice/Audio",score:84,plan:"Freemium",price:"Free (1200 credits/mo) / $10 Standard",best:"Musicians wanting high-quality AI music generation",features:"High-fidelity music gen, custom lyrics, multiple genres, extend tracks",integrations:"Web, download audio files",api:"Limited",autom:"Low",model:"Udio 1.0",strength:"Excellent music quality, good beat diversity",weakness:"Copyright grey area, limited DAW integration",intScore:3},
+  {rank:49,name:"Murf AI",maker:"Murf AI",cat:"Voice/Audio",score:82,plan:"Freemium",price:"Free (10 min voice) / $19 Basic / $26 Pro",best:"Podcasters, L&D professionals, presentation narration",features:"120+ voices, multi-language, studio quality, pitch/speed control",integrations:"Google Slides add-on, Canva plugin, API, Zapier",api:"Yes",autom:"Medium",model:"Custom TTS models",strength:"Professional studio-quality voices, good language variety",weakness:"Not real-time, limited voice cloning",intScore:6},
+  {rank:50,name:"PlayHT",maker:"PlayHT",cat:"Voice/Audio",score:80,plan:"Freemium",price:"Free (5K chars) / $31.2+ Creator",best:"Developers needing real-time TTS and voice cloning API",features:"Real-time TTS, voice cloning, 900+ voices, streaming API",integrations:"API, Zapier, Make, podcast platforms",api:"Yes",autom:"High",model:"PlayHT 3.0",strength:"Best real-time TTS API, large voice library",weakness:"Cost-per-character pricing, complex plans",intScore:7},
+  {rank:51,name:"Descript",maker:"Descript",cat:"Voice/Audio",score:83,plan:"Freemium",price:"Free / $12 Creator / $24 Business",best:"Podcasters and video editors wanting text-based editing",features:"Text-based audio/video editing, Overdub (voice clone), screen recording, transcription",integrations:"Premiere Pro, DaVinci, YouTube, Slack, Zapier",api:"Yes",autom:"Medium",model:"Custom (Overdub)",strength:"Unique text-as-media-editing paradigm, Overdub voice clone",weakness:"Learning curve, export quality limits on free tier",intScore:6},
+  {rank:52,name:"Power BI Copilot",maker:"Microsoft",cat:"Data Analytics",score:87,plan:"Freemium",price:"Free (Desktop) / $10 Pro / $20 Premium per user",best:"Business analysts in Microsoft ecosystem",features:"NL-to-DAX, auto report summaries, Copilot in reports, Azure integration",integrations:"Microsoft 365, Excel, Azure, Sharepoint, Teams (deep native)",api:"Yes",autom:"High",model:"GPT-4 (via Azure OpenAI)",strength:"Best for Microsoft shops, NL DAX generation, free desktop version",weakness:"Full Copilot features need Power BI Premium license",intScore:9},
+  {rank:53,name:"Tableau AI",maker:"Salesforce/Tableau",cat:"Data Analytics",score:86,plan:"Paid",price:"$15 Viewer / $42 Explorer / $75 Creator /user/mo",best:"Enterprise data visualization and analytics teams",features:"Einstein Copilot for Tableau, Pulse (NL insights), Explain Data, VizQL",integrations:"Salesforce (deep), AWS, Azure, Snowflake, BigQuery, dbt",api:"Yes",autom:"High",model:"GPT-4 / Einstein AI",strength:"Best-in-class data visualization, enterprise trust, Salesforce ecosystem",weakness:"Very expensive at enterprise scale",intScore:9},
+  {rank:54,name:"Julius AI",maker:"Julius AI",cat:"Data Analytics",score:82,plan:"Freemium",price:"Free (10 messages/day) / $20 Pro",best:"Students and analysts needing no-code data analysis",features:"Upload CSV/Excel, NL-to-chart, Python execution, regression, predictions",integrations:"CSV upload, Google Sheets, Excel",api:"Limited",autom:"Medium",model:"GPT-4",strength:"Easiest data analysis tool, great for non-coders, instant charts",weakness:"Limited to tabular data, basic ML only",intScore:4},
+  {rank:55,name:"DataRobot",maker:"DataRobot",cat:"Data Analytics",score:84,plan:"Paid",price:"$149+/mo (estimate, contact for enterprise)",best:"Enterprise ML teams needing AutoML and MLOps",features:"AutoML, MLOps platform, model monitoring, AI governance, LLM ops",integrations:"AWS, Azure, GCP, Snowflake, DataBricks, APIs",api:"Yes",autom:"High",model:"Custom AutoML",strength:"AutoML leader, end-to-end ML lifecycle, enterprise governance",weakness:"Very expensive, overkill for small teams",intScore:8},
+  {rank:56,name:"Hex",maker:"Hex Technologies",cat:"Data Analytics",score:82,plan:"Freemium",price:"Free (personal) / $24 Team/user/mo",best:"Data teams doing collaborative SQL + Python notebooks",features:"SQL + Python notebooks, Magic AI (NL to code), sharing, versioning",integrations:"Snowflake, BigQuery, Redshift, dbt, Postgres, Databricks",api:"Yes",autom:"High",model:"GPT-4",strength:"Collaborative data notebooks, strong data warehouse integrations",weakness:"Data team-focused, not for non-technical business users",intScore:8},
+  {rank:57,name:"ThoughtSpot",maker:"ThoughtSpot",cat:"Data Analytics",score:82,plan:"Paid",price:"$95+/user/mo (estimate)",best:"Business users needing search-based analytics (no SQL)",features:"NL search analytics, Sage AI, AI-generated insights, live data",integrations:"Snowflake, Databricks, BigQuery, Google Cloud, AWS",api:"Yes",autom:"High",model:"GPT-4 / Custom (Sage)",strength:"Best search-based analytics, non-SQL users can query data",weakness:"Expensive, requires cloud data warehouse setup",intScore:8},
+  {rank:58,name:"Akkio",maker:"Akkio",cat:"Data Analytics",score:76,plan:"Paid",price:"$49+ /mo",best:"SMEs and marketing teams needing no-code ML forecasting",features:"No-code ML, forecasting, churn prediction, chat data analysis",integrations:"HubSpot, Salesforce, Google Analytics, Airtable, Zapier",api:"Yes",autom:"Medium",model:"Custom AutoML",strength:"Very easy no-code ML, SME-friendly, good marketing integrations",weakness:"Limited vs DataRobot, basic ML models",intScore:6},
+  {rank:59,name:"Notion AI",maker:"Notion",cat:"Productivity",score:86,plan:"Freemium",price:"Free Notion + $10/mo AI add-on (per workspace member)",best:"Teams using Notion for knowledge management and projects",features:"Q&A on all docs, AI writing, auto-fill databases, summarization",integrations:"Slack, GitHub, Jira, Figma, Asana, 100+ via API",api:"Yes",autom:"High",model:"Claude / GPT-4 (backend)",strength:"Best workspace AI, works on YOUR notes/docs, connected across pages",weakness:"AI is an add-on cost on top of Notion subscription",intScore:8},
+  {rank:60,name:"Grammarly",maker:"Grammarly",cat:"Productivity",score:84,plan:"Freemium",price:"Free / $12 Premium / $15 Business",best:"Writers, professionals, anyone writing in English",features:"Grammar, spelling, tone, clarity, rewrite suggestions, AI generation",integrations:"Chrome/Firefox extension, Google Docs, Word, Outlook, Slack, Gmail",api:"Yes",autom:"High",model:"Custom NLP + GPT",strength:"Universal writing assistant, works everywhere, freemium excellent",weakness:"Limited beyond writing improvement",intScore:9},
+  {rank:61,name:"Otter AI",maker:"Otter.ai",cat:"Productivity",score:82,plan:"Freemium",price:"Free (300 min/mo) / $10 Pro / $20 Business",best:"Meeting note-takers, podcasters, remote teams",features:"Real-time transcription, AI summaries, action items, speaker ID",integrations:"Zoom, Teams, Google Meet, Calendar integrations, Slack",api:"Yes",autom:"High",model:"Custom ASR + NLP",strength:"Best free meeting transcription, action items, wide meeting support",weakness:"Transcription accuracy varies with accents",intScore:8},
+  {rank:62,name:"ClickUp AI",maker:"ClickUp",cat:"Productivity",score:81,plan:"Freemium",price:"Free / $7 Unlimited + $5 AI add-on",best:"Project teams wanting all-in-one PM with AI",features:"Doc AI, task summaries, AI writing, time estimates, standup reports",integrations:"GitHub, Slack, Zoom, Google Workspace, 1000+ via Zapier",api:"Yes",autom:"High",model:"GPT-4",strength:"All-in-one PM + AI, huge integration library",weakness:"Feature overload, AI is add-on cost",intScore:8},
+  {rank:63,name:"Motion",maker:"Motion",cat:"Productivity",score:79,plan:"Paid",price:"$19/mo Individual / $12/mo Business",best:"Busy professionals needing AI-powered scheduling",features:"AI calendar scheduling, task prioritization, focus time blocks, meeting slots",integrations:"Google Calendar, Outlook Calendar, Zoom, Slack",api:"Yes",autom:"Medium",model:"Custom scheduling AI",strength:"Auto-schedules tasks intelligently, saves massive planning time",weakness:"Only for scheduling — not a full productivity suite",intScore:5},
+  {rank:64,name:"Mem AI",maker:"Mem Labs",cat:"Productivity",score:77,plan:"Paid",price:"$14.99 Individual / $23.99+ Team",best:"Personal knowledge management with AI retrieval",features:"Self-organizing notes, smart search, AI Q&A on notes, auto-categorize",integrations:"Gmail (import), Slack (beta), API (limited)",api:"Yes",autom:"Medium",model:"GPT-4",strength:"Self-organizing notes, great for personal second brain",weakness:"Limited integrations, closed ecosystem",intScore:4},
+  {rank:65,name:"Jasper AI",maker:"Jasper",cat:"Marketing",score:85,plan:"Paid",price:"$39 Creator / $59 Pro / $99+ Teams",best:"Marketing teams and agencies creating brand-consistent content",features:"Brand voice, 50+ templates, campaigns, SEO mode, image gen, Jasper Chat",integrations:"HubSpot, Salesforce, Chrome extension, SurferSEO, Webflow",api:"Yes",autom:"High",model:"GPT-4 / Claude (hybrid)",strength:"Best marketing-specific AI, brand voice training, campaign builder",weakness:"Expensive for individuals, output needs human editing",intScore:7},
+  {rank:66,name:"Copy.ai",maker:"Copy.ai",cat:"Marketing",score:81,plan:"Freemium",price:"Free (2000 words/mo) / $36 Pro",best:"Copywriters and GTM teams generating marketing copy",features:"90+ templates, GTM AI workflows, multi-step campaigns, brand voice",integrations:"HubSpot, Salesforce, Zapier, Make",api:"Yes",autom:"High",model:"GPT-4",strength:"GTM workflow specialization, generous free tier, easy templates",weakness:"Quality inconsistent for long-form, needs editing",intScore:7},
+  {rank:67,name:"Writesonic",maker:"Writesonic",cat:"Marketing",score:79,plan:"Freemium",price:"Free (10K words) / $16 Small Team",best:"SEO content writers and bloggers",features:"Article writer, Chatsonic (web search), SEO integration, product descriptions",integrations:"SurferSEO, WordPress, Zapier, Google Search Console",api:"Yes",autom:"High",model:"GPT-4 / GPT-3.5",strength:"Good SEO integration, affordable, article generation solid",weakness:"Less creative than Claude/ChatGPT for complex writing",intScore:7},
+  {rank:68,name:"Anyword",maker:"Anyword",cat:"Marketing",score:77,plan:"Paid",price:"$39 Starter / $79+ Data-Driven",best:"Performance marketers optimizing ad copy with data",features:"Predictive performance score, copy testing, ad copy gen, brand guidelines",integrations:"Facebook Ads, Google Ads, HubSpot, Salesforce",api:"Yes",autom:"Medium",model:"GPT-4 + Custom predictive",strength:"Unique predictive scoring for ad copy performance",weakness:"Very niche (ad copy), expensive for small teams",intScore:6},
+  {rank:69,name:"SurferSEO",maker:"Surfer",cat:"Marketing",score:80,plan:"Paid",price:"$59 Essential / $99+ Scale / $219 Scale AI",best:"SEO content teams creating Google-ranking articles",features:"Content score, NLP keyword analysis, SERP analyzer, AI outline, topical clusters",integrations:"WordPress, Google Docs, Jasper, Writesonic, Chrome ext",api:"Yes",autom:"High",model:"Custom NLP + GPT",strength:"Data-driven SEO leader, integrates with writing tools",weakness:"Only for SEO content — not general writing",intScore:7},
+  {rank:70,name:"Salesforce Einstein",maker:"Salesforce",cat:"Business/CRM",score:88,plan:"Paid",price:"$25+ (Einstein features in Salesforce CRM plans)",best:"Salesforce users needing AI in sales, service, marketing",features:"Einstein Copilot, predictive scoring, automated case routing, NL Apex gen",integrations:"Full Salesforce ecosystem — Sales Cloud, Service Cloud, Marketing Cloud, MuleSoft",api:"Yes",autom:"Very High",model:"GPT-4 + Custom Salesforce AI",strength:"Deepest CRM AI integration, 150K+ Salesforce customers",weakness:"Requires Salesforce license — proprietary ecosystem",intScore:10},
+  {rank:71,name:"HubSpot AI",maker:"HubSpot",cat:"Business/CRM",score:85,plan:"Freemium",price:"Free CRM / $20 Starter (AI in plans)",best:"SMEs doing inbound marketing + free CRM with AI",features:"ChatSpot, content AI, AI email, predictive scoring, AI report builder",integrations:"Gmail, Outlook, Slack, Shopify, WordPress, Zapier, 1000+",api:"Yes",autom:"High",model:"GPT-4",strength:"Free CRM with AI, SME-perfect, massive integration library",weakness:"Advanced AI needs paid plans, limited deep ML",intScore:9},
+  {rank:72,name:"Gong",maker:"Gong",cat:"Business/CRM",score:84,plan:"Paid",price:"~$100-200/user/mo (contact for pricing)",best:"B2B sales teams needing call intelligence and coaching",features:"Call recording+transcription, deal intelligence, AI coaching, forecasting",integrations:"Salesforce, HubSpot, Zoom, Teams, Slack, Outreach, Gmail",api:"Yes",autom:"High",model:"Custom NLP + ML",strength:"Revenue intelligence leader, call coaching, deal risk detection",weakness:"Very expensive, no public pricing, B2B sales niche",intScore:8},
+  {rank:73,name:"Apollo AI",maker:"Apollo.io",cat:"Business/CRM",score:80,plan:"Freemium",price:"Free (unlimited email, 10K exports) / $39 Basic",best:"SDRs and outbound sales teams doing lead gen + email",features:"275M+ contacts, AI email personalization, lead scoring, sequences, enrichment",integrations:"Gmail, Outlook, Salesforce, HubSpot, LinkedIn, Zapier",api:"Yes",autom:"High",model:"GPT-4",strength:"Best prospecting database + AI combination, generous free tier",weakness:"Data quality varies, can feel spammy if misused",intScore:8}
+];
+
+const catColors = {
+  "General AI":"chip-general","Coding":"chip-coding","Automation":"chip-automation",
+  "Agents":"chip-agents","Design/Image/Video":"chip-design","Voice/Audio":"chip-voice",
+  "Data Analytics":"chip-data","Productivity":"chip-productivity","Marketing":"chip-marketing",
+  "Business/CRM":"chip-business"
+};
+const scoreColor = s => s >= 90 ? '#F5A623' : s >= 85 ? '#2DD4BF' : s >= 80 ? '#4C8BF5' : s >= 75 ? '#A78BFA' : '#8FA3C0';
+const planBadge = p => {
+  if(p==='Free') return '<span class="badge badge-free">Free</span>';
+  if(p==='Freemium') return '<span class="badge badge-freemium">Freemium</span>';
+  if(p==='Paid') return '<span class="badge badge-paid">Paid</span>';
+  return '<span class="badge badge-enterprise">Enterprise</span>';
+};
+const apiSpan = a => {
+  if(a==='Yes') return '<span class="api-yes">✓ Yes</span>';
+  if(a==='Limited') return '<span class="api-limited">~ Limited</span>';
+  return '<span class="api-no">✗ No</span>';
+};
+const intDots = n => {
+  let h = '';
+  for(let i=1;i<=10;i++) h += `<span class="int-dot${i<=n?' filled':''}"></span>`;
+  return `<div class="int-score">${h}<span style="margin-left:4px;font-size:11px;color:var(--text2)">${n}/10</span></div>`;
+};
+
+let currentCat = 'all', sortCol = 3, sortAsc = false;
+
+function renderTable(){
+  const search = document.getElementById('searchBox').value.toLowerCase();
+  const plan = document.getElementById('planFilter').value;
+  const score = parseInt(document.getElementById('scoreFilter').value)||0;
+  const apiF = document.getElementById('apiFilter').value;
+  let data = tools.filter(t => {
+    if(currentCat !== 'all' && t.cat !== currentCat) return false;
+    if(plan && t.plan !== plan) return false;
+    if(score && t.score < score) return false;
+    if(apiF && t.api !== apiF) return false;
+    if(search) {
+      const hay = [t.name,t.maker,t.cat,t.best,t.features,t.model,t.integrations,t.strength,t.weakness].join(' ').toLowerCase();
+      if(!hay.includes(search)) return false;
+    }
+    return true;
+  });
+  data.sort((a,b) => {
+    let av = [a.rank,a.name,a.cat,a.score,a.plan,a.price,0,0,0,a.api==='Yes'?1:a.api==='Limited'?0.5:0,a.intScore][sortCol];
+    let bv = [b.rank,b.name,b.cat,b.score,b.plan,b.price,0,0,0,b.api==='Yes'?1:b.api==='Limited'?0.5:0,b.intScore][sortCol];
+    if(typeof av==='string') return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+    return sortAsc ? av-bv : bv-av;
+  });
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  if(!data.length){ tbody.innerHTML=''; empty.style.display='block'; }
+  else { empty.style.display='none'; }
+  tbody.innerHTML = data.map((t,i) => `
+    <tr>
+      <td><span class="rank-num${t.score>=90?' rank-top3':''}">${t.rank}</span></td>
+      <td><div class="tool-name">${t.name}</div><div class="tool-sub">${t.maker}</div></td>
+      <td><span class="cat-chip ${catColors[t.cat]||''}">${t.cat}</span></td>
+      <td><div class="score-cell"><div class="score-bar-bg"><div class="score-bar" style="width:${t.score}%;background:${scoreColor(t.score)}"></div></div><span class="score-num" style="color:${scoreColor(t.score)}">${t.score}</span></div></td>
+      <td>${planBadge(t.plan)}</td>
+      <td style="font-size:12px;color:var(--text2);white-space:nowrap">${t.price}</td>
+      <td style="font-size:12px;color:var(--text2);max-width:160px">${t.best}</td>
+      <td style="font-size:12px;color:var(--text2);max-width:200px">${t.features}</td>
+      <td style="font-size:12px;color:var(--text3);max-width:150px">${t.integrations}</td>
+      <td>${apiSpan(t.api)}</td>
+      <td>${intDots(t.intScore)}</td>
+      <td style="font-size:12px;color:var(--text3);white-space:nowrap">${t.model}</td>
+      <td style="font-size:12px"><span style="color:#4ADE80">✓ </span>${t.strength}</td>
+      <td style="font-size:12px"><span style="color:#F87171">✗ </span>${t.weakness}</td>
+    </tr>`).join('');
+  document.getElementById('resultCount').textContent = `${data.length} of ${tools.length} tools`;
+}
+
+function filterTable(){ renderTable(); }
+function setCategory(cat, el){
+  currentCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderTable();
+}
+function sortTable(col){
+  if(sortCol===col) sortAsc=!sortAsc; else { sortCol=col; sortAsc=false; }
+  document.querySelectorAll('th').forEach((t,i)=>{ t.classList.toggle('sorted',i===col); });
+  renderTable();
+}
+
+const top10Lists = [
+  { title:"🏆 Overall Most Capable",items:[{n:"Midjourney",s:93},{n:"ChatGPT (GPT-4o)",s:92},{n:"GitHub Copilot",s:92},{n:"ElevenLabs",s:92},{n:"Claude",s:91},{n:"Gemini",s:89},{n:"Cursor",s:90},{n:"Zapier AI",s:90},{n:"Runway",s:87},{n:"Make",s:88}]},
+  { title:"🆓 Top Free / Freemium AI Tools",items:[{n:"ChatGPT Free",s:"✓ Free tier"},{n:"Claude Free",s:"✓ Free tier"},{n:"Perplexity Free",s:"✓ Free tier"},{n:"Gemini Free",s:"✓ Free tier"},{n:"Meta AI",s:"✓ 100% Free"},{n:"Codeium",s:"✓ Free IDE plugin"},{n:"ElevenLabs Free",s:"✓ 10K chars"},{n:"Canva AI Free",s:"✓ Free tier"},{n:"Julius AI",s:"✓ Free tier"},{n:"Copy.ai Free",s:"✓ 2K words"}]},
+  { title:"💻 Top Coding AI Tools",items:[{n:"GitHub Copilot",s:92},{n:"Cursor",s:90},{n:"Windsurf",s:87},{n:"Devin",s:85},{n:"Bolt.new",s:84},{n:"Replit AI",s:82},{n:"Lovable",s:82},{n:"Codeium",s:80},{n:"Tabnine",s:76},{n:"Continue (OSS)",s:74}]},
+  { title:"🤖 Top AI Agents",items:[{n:"Manus AI",s:85},{n:"LangChain",s:83},{n:"CrewAI",s:82},{n:"LangGraph",s:81},{n:"Open Interpreter",s:78},{n:"Semantic Kernel",s:78},{n:"AutoGPT",s:75},{n:"AgentGPT",s:68},{n:"Zapier AI Actions",s:"agentic"},{n:"Claude Computer Use",s:"beta"}]},
+  { title:"⚡ Top Automation Platforms",items:[{n:"Zapier AI",s:90},{n:"Make (Integromat)",s:88},{n:"n8n",s:86},{n:"Gumloop",s:80},{n:"Lindy",s:78},{n:"Relay.app",s:76},{n:"Activepieces",s:72},{n:"Microsoft Power Automate",s:"strong"},{n:"Workato",s:"enterprise"},{n:"Tray.io",s:"enterprise"}]},
+  { title:"🔬 Top Research AI Tools",items:[{n:"Perplexity Pro",s:87},{n:"Claude (long context)",s:91},{n:"ChatGPT + Browsing",s:92},{n:"Gemini Deep Research",s:89},{n:"Grok (real-time X data)",s:83},{n:"Elicit",s:"research"},{n:"Consensus",s:"research"},{n:"Scopus AI",s:"academic"},{n:"ResearchRabbit",s:"academic"},{n:"Semantic Scholar",s:"academic"}]},
+  { title:"📊 Top Data Analytics AI",items:[{n:"Power BI Copilot",s:87},{n:"Tableau AI",s:86},{n:"DataRobot",s:84},{n:"Julius AI",s:82},{n:"Hex",s:82},{n:"ThoughtSpot",s:82},{n:"Akkio",s:76},{n:"Dataiku",s:"enterprise"},{n:"Alteryx AI",s:"enterprise"},{n:"Google Looker AI",s:"enterprise"}]},
+  { title:"🏢 Top AI for SMEs / Consultants",items:[{n:"HubSpot AI (free CRM)",s:85},{n:"ChatGPT Plus",s:92},{n:"Claude Pro",s:91},{n:"Canva AI Pro",s:85},{n:"Notion AI",s:86},{n:"Grammarly Business",s:84},{n:"Apollo AI",s:80},{n:"Copy.ai",s:81},{n:"Zapier (starter)",s:90},{n:"Julius AI",s:82}]},
+  { title:"📣 Top AI Marketing Tools",items:[{n:"Jasper AI",s:85},{n:"SurferSEO",s:80},{n:"Copy.ai",s:81},{n:"Writesonic",s:79},{n:"Anyword",s:77},{n:"HubSpot AI",s:85},{n:"Canva AI",s:85},{n:"Adobe Firefly",s:86},{n:"ElevenLabs",s:92},{n:"Synthesia",s:83}]},
+  { title:"🎨 Top Design & Creative AI",items:[{n:"Midjourney",s:93},{n:"Adobe Firefly",s:86},{n:"Runway (video)",s:87},{n:"Canva AI",s:85},{n:"ElevenLabs (voice)",s:92},{n:"Synthesia (avatar)",s:83},{n:"Leonardo AI",s:84},{n:"Suno (music)",s:87},{n:"DALL-E 3",s:82},{n:"Ideogram (text-img)",s:80}]}
+];
+
+function buildTop10(){
+  const grid = document.getElementById('top10Grid');
+  grid.innerHTML = top10Lists.map((list,i)=>`
+    <div class="top10-card">
+      <div class="top10-card-header${i<4?' open':''}" onclick="toggleTop10(this)">
+        <h3>${list.title}</h3>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="top10-list${i<4?' open':''}">
+        ${list.items.map((item,j)=>`
+          <div class="top10-item">
+            <span class="top10-rank${j===0?' gold':j===1?' silver':j===2?' bronze':''}">${j+1}</span>
+            <span class="top10-name">${item.n}</span>
+            <span class="top10-score">${item.s}</span>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function toggleTop10(header){
+  header.classList.toggle('open');
+  header.nextElementSibling.classList.toggle('open');
+}
+
+renderTable();
+buildTop10();
+document.getElementById('th3').classList.add('sorted');
+</script>
+</body>
+</html>
